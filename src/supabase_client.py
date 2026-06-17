@@ -1,7 +1,3 @@
-"""
-Módulo responsável por buscar contatos no Supabase.
-"""
-
 import logging
 from typing import Optional
 
@@ -13,9 +9,7 @@ logger = logging.getLogger(__name__)
 
 _client: Optional[Client] = None
 
-
-def _get_client() -> Client:
-    """Retorna (ou cria) o cliente Supabase singleton."""
+def _get_client() -> Client:    
     global _client
     if _client is None:
         _client = create_client(SUPABASE_URL, SUPABASE_KEY)
@@ -24,15 +18,7 @@ def _get_client() -> Client:
 
 
 def fetch_contacts(limit: int = 3) -> list[dict]:
-    """
-    Busca até `limit` contatos da tabela configurada no Supabase.
-
-    Retorna uma lista de dicts com pelo menos os campos:
-        - name  : nome do contato
-        - phone : número de telefone (formato: 5511999999999)
-
-    Em caso de erro, loga e retorna lista vazia.
-    """
+    
     try:
         client = _get_client()
         response = (

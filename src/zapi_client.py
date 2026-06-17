@@ -1,7 +1,3 @@
-"""
-Módulo responsável por enviar mensagens via Z-API.
-"""
-
 import logging
 import requests
 
@@ -16,16 +12,6 @@ TIMEOUT_SECONDS = 15
 
 
 def send_whatsapp_message(phone: str, message: str) -> bool:
-    """
-    Envia uma mensagem de texto via Z-API.
-
-    Args:
-        phone   : Número no formato internacional sem '+' (ex.: 5511999999999).
-        message : Texto da mensagem a ser enviada.
-
-    Returns:
-        True se o envio foi aceito pela API, False caso contrário.
-    """
     url = f"{ZAPI_BASE_URL}/send-text"
     headers = {
         "Content-Type": "application/json",
@@ -43,7 +29,6 @@ def send_whatsapp_message(phone: str, message: str) -> bool:
         response.raise_for_status()
         data = response.json()
 
-        # Z-API retorna {"zaapId": "...", "messageId": "..."} em caso de sucesso
         if data.get("zaapId") or data.get("messageId"):
             return True
 

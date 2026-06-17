@@ -1,8 +1,3 @@
-"""
-b2bflow WhatsApp Sender
-Lê contatos do Supabase e envia mensagens via Z-API.
-"""
-
 import logging
 import sys
 
